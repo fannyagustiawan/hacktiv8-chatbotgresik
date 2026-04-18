@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pemerintah Kabupaten Gresik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* === RESET & BASE === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #1B4F2A;
+      --accent:  #C8A415;
+      --bg:      #f7f8f5;
+      --surface: #ffffff;
+      --text:    #0f2714;
+      --muted:   #6b7280;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* === TOP BAR === */
+    .top-bar {
+      background: var(--primary); color: white;
+      padding: 6px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px;
+    }
+    .top-bar-left { font-weight: 500; letter-spacing: 0.3px; }
+    .top-bar-right { color: rgba(255,255,255,0.8); }
+
+    /* === HEADER === */
+    .header {
+      position: sticky; top: 0; z-index: 100;
+      background: white; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: box-shadow 0.3s;
+    }
+    .header.scrolled { box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+
+    .header-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .logo-circle {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--primary); border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Lora', serif; font-weight: 700; font-size: 14px; color: var(--accent);
+      flex-shrink: 0;
+    }
+    .brand-name { font-weight: 700; font-size: 14px; line-height: 1.2; color: var(--primary); }
+    .brand-sub  { font-size: 11px; color: var(--muted); }
+
+    .header-nav { display: flex; align-items: center; gap: 28px; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--primary); }
+
+    .btn-masuk {
+      border: 1.5px solid var(--primary); color: var(--primary); background: transparent;
+      padding: 7px 18px; border-radius: 6px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; font-family: inherit;
+    }
+    .btn-masuk:hover { background: var(--primary); color: white; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--primary); border-radius: 2px; transition: all 0.3s; }
+
+    /* === HERO === */
+    .hero {
+      padding: 72px 24px; max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #e8f5e9; color: var(--primary); border: 1px solid #a5d6a7;
+      border-radius: 20px; padding: 4px 14px; font-size: 12px; font-weight: 600; margin-bottom: 20px;
+    }
+    .hero-headline {
+      font-family: 'Lora', serif; font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700; line-height: 1.25; color: var(--text); margin-bottom: 18px;
+    }
+    .hero-body { color: var(--muted); font-size: 15px; line-height: 1.7; margin-bottom: 32px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn-solid {
+      background: var(--primary); color: white; padding: 12px 24px;
+      border-radius: 8px; font-size: 14px; font-weight: 600;
+      text-decoration: none; border: none; cursor: pointer; font-family: inherit;
+      transition: background 0.2s, transform 0.15s; display: inline-block;
+    }
+    .btn-solid:hover { background: #153d20; transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent; color: var(--primary); padding: 12px 24px;
+      border-radius: 8px; font-size: 14px; font-weight: 600;
+      text-decoration: none; border: 1.5px solid var(--primary);
+      cursor: pointer; transition: all 0.2s; font-family: inherit; display: inline-block;
+    }
+    .btn-outline:hover { background: var(--primary); color: white; }
+
+    /* Search Card */
+    .search-card { background: white; border-radius: 16px; padding: 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.09); }
+    .search-card h3 { font-family: 'Lora', serif; font-size: 18px; color: var(--text); margin-bottom: 16px; }
+    .search-group { display: flex; gap: 8px; margin-bottom: 24px; }
+    .search-input {
+      flex: 1; padding: 10px 14px; border: 1.5px solid #e5e7eb; border-radius: 8px;
+      font-size: 14px; font-family: inherit; outline: none; transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .search-btn {
+      background: var(--primary); color: white; border: none;
+      padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 14px;
+      cursor: pointer; font-family: inherit; transition: background 0.2s;
+    }
+    .search-btn:hover { background: #153d20; }
+    .quick-links-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+    .quick-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .quick-link-item {
+      display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+      background: var(--bg); border-radius: 8px; text-decoration: none;
+      color: var(--text); font-size: 13px; font-weight: 500;
+      border: 1px solid transparent; transition: all 0.2s;
+    }
+    .quick-link-item:hover { border-color: var(--primary); background: #e8f5e9; }
+    .quick-link-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+    /* === STATS BAR === */
+    .stats-bar { background: var(--primary); padding: 40px 24px; }
+    .stats-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-around; flex-wrap: wrap; gap: 24px;
+    }
+    .stat-item { text-align: center; color: white; }
+    .stat-value { font-family: 'Lora', serif; font-size: 32px; font-weight: 700; color: var(--accent); line-height: 1; }
+    .stat-label { font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 6px; font-weight: 500; }
+
+    /* === LAYANAN === */
+    .layanan { padding: 72px 24px; max-width: 1200px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 48px; }
+    .section-eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 10px; }
+    .section-title { font-family: 'Lora', serif; font-size: clamp(24px, 3vw, 34px); font-weight: 700; color: var(--text); margin-bottom: 12px; }
+    .section-sub { color: var(--muted); font-size: 15px; max-width: 520px; margin: 0 auto; }
+    .layanan-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .layanan-card {
+      background: white; border-radius: 12px; padding: 24px 20px;
+      border: 1.5px solid transparent; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; cursor: pointer;
+    }
+    .layanan-card:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(27,79,42,0.12); }
+    .layanan-icon { font-size: 32px; margin-bottom: 14px; }
+    .layanan-title { font-weight: 700; font-size: 14px; color: var(--text); margin-bottom: 6px; }
+    .layanan-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    /* === BERITA === */
+    .berita-section { padding: 72px 24px; background: var(--bg); }
+    .berita-inner { max-width: 1200px; margin: 0 auto; }
+    .berita-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .berita-card {
+      background: white; border-radius: 12px; overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .berita-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+    .berita-header { height: 140px; display: flex; align-items: flex-end; padding: 16px; }
+    .berita-badge {
+      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
+      color: white; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 12px;
+    }
+    .berita-body { padding: 20px; }
+    .berita-title { font-weight: 700; font-size: 15px; line-height: 1.4; color: var(--text); margin-bottom: 10px; }
+    .berita-date { font-size: 12px; color: var(--muted); }
+
+    /* === BANNER PENGADUAN === */
+    .banner-pengaduan { background: var(--primary); padding: 64px 24px; text-align: center; }
+    .banner-pengaduan h2 { font-family: 'Lora', serif; font-size: clamp(22px, 3vw, 36px); color: white; margin-bottom: 12px; }
+    .banner-pengaduan p { color: rgba(255,255,255,0.75); font-size: 15px; margin-bottom: 28px; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .btn-accent {
+      background: var(--accent); color: white; padding: 14px 32px; border-radius: 8px;
+      font-size: 15px; font-weight: 700; text-decoration: none; border: none;
+      cursor: pointer; font-family: inherit; transition: background 0.2s, transform 0.15s; display: inline-block;
+    }
+    .btn-accent:hover { background: #b8940f; transform: translateY(-1px); }
+
+    /* === FOOTER === */
+    .footer { background: var(--primary); color: white; padding: 56px 24px 0; }
+    .footer-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px;
+      padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .footer-logo {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(255,255,255,0.1); border: 1.5px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Lora', serif; font-weight: 700; font-size: 13px; color: var(--accent);
+    }
+    .footer-brand-name { font-weight: 700; font-size: 14px; line-height: 1.3; }
+    .footer-brand-sub  { font-size: 11px; color: rgba(255,255,255,0.6); }
+    .footer-about { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.7; }
+    .footer-col h4 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-col ul li a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: white; }
+    .contact-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: rgba(255,255,255,0.75); margin-bottom: 10px; }
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto; padding: 16px 0;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: rgba(255,255,255,0.5);
+    }
+
+    /* === FLOATING CHATBOT === */
+    .chat-fab { position: fixed; bottom: 28px; right: 28px; z-index: 1000; }
+
+    .chat-fab-btn {
+      width: 58px; height: 58px; border-radius: 50%;
+      background: var(--primary); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(27,79,42,0.4); transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .chat-fab-btn:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(27,79,42,0.5); }
+    .chat-fab-btn svg { transition: transform 0.3s; }
+    .chat-fab-btn.open svg { transform: rotate(90deg); }
+
+    /* Chat Window */
+    .chat-window {
+      position: fixed; bottom: 100px; right: 28px;
+      width: 380px; max-height: 600px;
+      background: white; border-radius: 16px; box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+      display: flex; flex-direction: column; z-index: 999; overflow: hidden;
+      transform: scale(0.9) translateY(20px); opacity: 0; pointer-events: none;
+      transform-origin: bottom right; transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .chat-window.open { transform: scale(1) translateY(0); opacity: 1; pointer-events: all; }
+
+    /* Chat Header */
+    .chat-header { background: var(--primary); padding: 14px 16px; display: flex; align-items: center; gap: 10px; }
+    .chat-header-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.15); border: 1.5px solid var(--accent);
+      display: flex; align-items: center; justify-content: center; font-size: 16px;
+    }
+    .chat-header-info { flex: 1; }
+    .chat-header-name   { font-weight: 700; color: white; font-size: 14px; }
+    .chat-header-status { font-size: 11px; color: rgba(255,255,255,0.7); }
+    .chat-header-actions { display: flex; gap: 6px; }
+    .chat-icon-btn {
+      background: rgba(255,255,255,0.15); border: none; border-radius: 6px;
+      padding: 5px 8px; cursor: pointer; color: white; font-size: 13px; transition: background 0.2s;
+    }
+    .chat-icon-btn:hover { background: rgba(255,255,255,0.25); }
+
+    /* Sessions Panel */
+    .sessions-panel { display: none; flex-direction: column; flex: 1; overflow: hidden; }
+    .sessions-panel.active { display: flex; }
+    .sessions-header {
+      padding: 14px 16px; border-bottom: 1px solid #f0f0f0;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .sessions-header span { font-weight: 600; font-size: 14px; color: var(--text); }
+    .btn-new-session {
+      background: var(--primary); color: white; border: none;
+      padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+    }
+    .sessions-list { flex: 1; overflow-y: auto; padding: 8px; }
+    .session-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; cursor: pointer; transition: background 0.15s; }
+    .session-item:hover { background: var(--bg); }
+    .session-item.active-session { background: #e8f5e9; }
+    .session-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); flex-shrink: 0; }
+    .session-item-info { flex: 1; min-width: 0; }
+    .session-item-title { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .session-item-preview { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .session-delete { background: none; border: none; color: var(--muted); cursor: pointer; padding: 2px 6px; border-radius: 4px; font-size: 16px; opacity: 0; transition: opacity 0.15s, background 0.15s; }
+    .session-item:hover .session-delete { opacity: 1; }
+    .session-delete:hover { background: #fee2e2; color: #dc2626; }
+
+    /* Chat Body */
+    .chat-body { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+    .chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+
+    .chat-msg { display: flex; gap: 8px; max-width: 90%; }
+    .chat-msg.user { align-self: flex-end; flex-direction: row-reverse; }
+    .msg-avatar {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; flex-shrink: 0; align-self: flex-end;
+    }
+    .bot .msg-avatar { background: #e8f5e9; }
+    .user .msg-avatar { background: var(--primary); }
+    .msg-bubble { padding: 10px 14px; border-radius: 14px; font-size: 13.5px; line-height: 1.55; }
+    .bot  .msg-bubble { background: #f3f4f6; color: var(--text); border-bottom-left-radius: 4px; }
+    .user .msg-bubble { background: var(--primary); color: white; border-bottom-right-radius: 4px; }
+
+    /* Markdown rendering */
+    .msg-bubble h1, .msg-bubble h2, .msg-bubble h3 { font-family: 'Lora', serif; margin: 10px 0 6px; line-height: 1.3; }
+    .msg-bubble h1 { font-size: 16px; } .msg-bubble h2 { font-size: 15px; } .msg-bubble h3 { font-size: 14px; }
+    .msg-bubble p { margin: 5px 0; }
+    .msg-bubble ul, .msg-bubble ol { padding-left: 18px; margin: 5px 0; }
+    .msg-bubble li { margin: 3px 0; }
+    .msg-bubble strong { font-weight: 700; }
+    .msg-bubble em { font-style: italic; }
+    .msg-bubble code { background: rgba(0,0,0,0.08); padding: 1px 5px; border-radius: 4px; font-family: monospace; font-size: 12px; }
+    .msg-bubble pre { background: rgba(0,0,0,0.08); padding: 8px 10px; border-radius: 6px; overflow-x: auto; margin: 8px 0; }
+    .msg-bubble pre code { background: none; padding: 0; }
+    .msg-bubble hr { border: none; border-top: 1px solid rgba(0,0,0,0.1); margin: 10px 0; }
+    .msg-bubble a { color: var(--primary); }
+    .user .msg-bubble a { color: rgba(255,255,255,0.85); }
+
+    /* Typing indicator */
+    .typing-indicator { display: flex; gap: 4px; padding: 12px 14px; background: #f3f4f6; border-radius: 14px; border-bottom-left-radius: 4px; width: fit-content; }
+    .typing-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: typing 1.2s infinite; }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typing {
+      0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+      30% { opacity: 1; transform: translateY(-4px); }
+    }
+
+    /* Chat Input */
+    .chat-input-area { padding: 12px 14px; border-top: 1px solid #f0f0f0; display: flex; gap: 8px; align-items: flex-end; }
+    .chat-input {
+      flex: 1; border: 1.5px solid #e5e7eb; border-radius: 10px;
+      padding: 9px 12px; font-size: 13.5px; font-family: inherit;
+      resize: none; outline: none; max-height: 100px; overflow-y: auto;
+      transition: border-color 0.2s; line-height: 1.5;
+    }
+    .chat-input:focus { border-color: var(--primary); }
+    .chat-send-btn {
+      width: 38px; height: 38px; border-radius: 9px; background: var(--primary);
+      border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s; flex-shrink: 0;
+    }
+    .chat-send-btn:hover { background: #153d20; }
+    .chat-send-btn:disabled { background: #d1d5db; cursor: not-allowed; }
+
+    /* === ERROR POPUP === */
+    .error-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .error-overlay.show { opacity: 1; pointer-events: all; }
+    .error-popup {
+      background: white; border-radius: 14px; padding: 28px; max-width: 360px; width: 90%;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.2); transform: translateY(12px); transition: transform 0.2s;
+    }
+    .error-overlay.show .error-popup { transform: translateY(0); }
+    .error-popup-icon { font-size: 36px; margin-bottom: 12px; }
+    .error-popup h3 { font-weight: 700; font-size: 16px; color: var(--text); margin-bottom: 8px; }
+    .error-popup p { font-size: 13.5px; color: var(--muted); line-height: 1.55; margin-bottom: 20px; }
+    .error-popup-close {
+      background: #dc2626; color: white; border: none; padding: 9px 20px;
+      border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      .top-bar { font-size: 11px; padding: 5px 16px; flex-direction: column; gap: 2px; text-align: center; }
+      .header { padding: 12px 16px; }
+      .header-nav { display: none; }
+      .header-nav.mobile-open {
+        display: flex; flex-direction: column; position: absolute;
+        top: 100%; left: 0; right: 0; background: white;
+        padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        align-items: flex-start; gap: 16px;
+      }
+      .nav-links { flex-direction: column; gap: 12px; width: 100%; }
+      .hamburger { display: flex; }
+      .hero { grid-template-columns: 1fr; gap: 36px; padding: 48px 16px; }
+      .stat-value { font-size: 24px; }
+      .layanan-grid { grid-template-columns: repeat(2, 1fr); }
+      .berita-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; gap: 6px; text-align: center; }
+      .chat-window { width: calc(100vw - 32px); right: 16px; bottom: 90px; }
+      .chat-fab { bottom: 20px; right: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <span class="top-bar-left">Pemerintah Kabupaten Gresik — Portal Resmi</span>
+    <span class="top-bar-right" id="top-date"></span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header" id="main-header">
+    <a href="#beranda" class="header-brand">
+      <div class="logo-circle">GRK</div>
+      <div>
+        <div class="brand-name">Pemerintah Kabupaten Gresik</div>
+        <div class="brand-sub">Jawa Timur</div>
+      </div>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="header-nav" id="header-nav">
+      <ul class="nav-links">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#berita">Berita</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+      <button class="btn-masuk">Masuk</button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="beranda">
+    <div class="hero-left">
+      <div class="hero-badge">Portal Resmi ✓</div>
+      <h1 class="hero-headline">Melayani dengan Ikhlas,<br>Membangun dengan Amanah</h1>
+      <p class="hero-body">Portal resmi Pemerintah Kabupaten Gresik. Akses layanan publik, informasi daerah, dan pengaduan warga secara online.</p>
+      <div class="hero-cta">
+        <a href="#layanan" class="btn-solid">Jelajahi Layanan</a>
+        <a href="#kontak" class="btn-outline">Hubungi Kami</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="search-card">
+        <h3>Cari Layanan</h3>
+        <div class="search-group">
+          <input type="text" class="search-input" id="search-input" placeholder="Ketik nama layanan...">
+          <button class="search-btn" id="search-btn">Cari</button>
+        </div>
+        <div class="quick-links-label">Akses Cepat</div>
+        <div class="quick-links">
+          <a href="#layanan" class="quick-link-item"><span class="quick-link-dot"></span>KTP Elektronik</a>
+          <a href="#layanan" class="quick-link-item"><span class="quick-link-dot"></span>BPJS Kesehatan</a>
+          <a href="#layanan" class="quick-link-item"><span class="quick-link-dot"></span>PPDB Online</a>
+          <a href="#layanan" class="quick-link-item"><span class="quick-link-dot"></span>Pajak Daerah</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item"><div class="stat-value">1.28 Jt</div><div class="stat-label">Penduduk</div></div>
+      <div class="stat-item"><div class="stat-value">18</div><div class="stat-label">Kecamatan</div></div>
+      <div class="stat-item"><div class="stat-value">356</div><div class="stat-label">Desa / Kelurahan</div></div>
+      <div class="stat-item"><div class="stat-value">94+</div><div class="stat-label">Layanan Online</div></div>
+      <div class="stat-item"><div class="stat-value">96.4%</div><div class="stat-label">Kepuasan Warga</div></div>
+    </div>
+  </div>
+
+  <!-- LAYANAN -->
+  <section class="layanan" id="layanan">
+    <div class="section-header">
+      <div class="section-eyebrow">Layanan Publik</div>
+      <h2 class="section-title">Layanan Digital Kabupaten Gresik</h2>
+      <p class="section-sub">Akses berbagai layanan pemerintahan secara mudah, cepat, dan transparan melalui portal digital kami.</p>
+    </div>
+    <div class="layanan-grid">
+      <div class="layanan-card"><div class="layanan-icon">🪪</div><div class="layanan-title">Kependudukan</div><div class="layanan-desc">KTP, KK, Akta Lahir dan layanan administrasi kependudukan lainnya.</div></div>
+      <div class="layanan-card"><div class="layanan-icon">🏥</div><div class="layanan-title">Kesehatan</div><div class="layanan-desc">BPJS, Puskesmas Online, dan layanan kesehatan masyarakat.</div></div>
+      <div class="layanan-card"><div class="layanan-icon">🎓</div><div class="layanan-title">Pendidikan</div><div class="layanan-desc">PPDB, Beasiswa Gresik Cerdas, dan informasi pendidikan.</div></div>
+      <div class="layanan-card"><div class="layanan-icon">💼</div><div class="layanan-title">Ketenagakerjaan</div><div class="layanan-desc">Kartu Kuning, Bursa Kerja, dan informasi ketenagakerjaan.</div></div>
+      <div class="layanan-card"><div class="layanan-icon">🚗</div><div class="layanan-title">Transportasi</div><div class="layanan-desc">SIM, STNK, Uji KIR kendaraan bermotor.</div></div>
+      <div class="layanan-card"><div class="layanan-icon">🏠</div><div class="layanan-title">Pertanahan</div><div class="layanan-desc">Sertifikat Tanah, IMB, PTSL dan layanan pertanahan.</div></div>
+      <div class="layanan-card"><div class="layanan-icon">💰</div><div class="layanan-title">Pajak Daerah</div><div class="layanan-desc">PBB, BPHTB, Retribusi dan pembayaran pajak daerah.</div></div>
+      <div class="layanan-card"><div class="layanan-icon">📢</div><div class="layanan-title">Pengaduan</div><div class="layanan-desc">LAPOR!, SP4N Online dan layanan pengaduan masyarakat.</div></div>
+    </div>
+  </section>
+
+  <!-- BERITA -->
+  <section class="berita-section" id="berita">
+    <div class="berita-inner">
+      <div class="section-header">
+        <div class="section-eyebrow">Informasi Terkini</div>
+        <h2 class="section-title">Berita &amp; Pengumuman</h2>
+        <p class="section-sub">Informasi terbaru seputar kegiatan, program, dan pengumuman Pemerintah Kabupaten Gresik.</p>
+      </div>
+      <div class="berita-grid">
+        <div class="berita-card">
+          <div class="berita-header" style="background:#1B4F2A"><span class="berita-badge">Kegiatan</span></div>
+          <div class="berita-body">
+            <div class="berita-title">Bupati Gresik Resmikan Pelayanan Terpadu Digital di Seluruh Kecamatan</div>
+            <div class="berita-date">15 April 2026</div>
+          </div>
+        </div>
+        <div class="berita-card">
+          <div class="berita-header" style="background:#C8A415"><span class="berita-badge">Pengumuman</span></div>
+          <div class="berita-body">
+            <div class="berita-title">Gresik Raih Penghargaan Smart City Terbaik Jawa Timur 2026</div>
+            <div class="berita-date">12 April 2026</div>
+          </div>
+        </div>
+        <div class="berita-card">
+          <div class="berita-header" style="background:#2E7D32"><span class="berita-badge">Program</span></div>
+          <div class="berita-body">
+            <div class="berita-title">Pendaftaran Beasiswa Gresik Cerdas 2026 Resmi Dibuka</div>
+            <div class="berita-date">10 April 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER PENGADUAN -->
+  <section class="banner-pengaduan">
+    <h2>Ada Keluhan atau Aspirasi?</h2>
+    <p>Sampaikan laporan Anda secara langsung kepada Pemerintah Kabupaten Gresik. Kami berkomitmen merespons dalam 5 hari kerja.</p>
+    <a href="#" class="btn-accent">Laporkan Sekarang</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="kontak">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <div class="footer-logo">GRK</div>
+          <div>
+            <div class="footer-brand-name">Pemerintah Kabupaten Gresik</div>
+            <div class="footer-brand-sub">Jawa Timur</div>
+          </div>
+        </div>
+        <p class="footer-about">Portal resmi Pemerintah Kabupaten Gresik. Melayani masyarakat dengan ikhlas dan membangun daerah dengan amanah untuk Gresik yang lebih baik.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Layanan Cepat</h4>
+        <ul>
+          <li><a href="#">KTP Elektronik</a></li>
+          <li><a href="#">Kartu Keluarga</a></li>
+          <li><a href="#">BPJS Kesehatan</a></li>
+          <li><a href="#">PPDB Online</a></li>
+          <li><a href="#">Pajak Daerah</a></li>
+          <li><a href="#">Pengaduan Warga</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <div class="contact-item"><span>📍</span><span>Jl. Dr. Wahidin Sudirohusodo No.245, Gresik 61111</span></div>
+        <div class="contact-item"><span>📞</span><span>(031) 3981628</span></div>
+        <div class="contact-item"><span>✉️</span><span>info@gresikkab.go.id</span></div>
+        <div class="contact-item"><span>🌐</span><span>gresikkab.go.id</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Pemerintah Kabupaten Gresik. Seluruh hak cipta dilindungi.</span>
+      <span>Dibuat untuk masyarakat Gresik</span>
+    </div>
+  </footer>
+
+  <!-- ERROR POPUP -->
+  <div class="error-overlay" id="error-overlay">
+    <div class="error-popup">
+      <div class="error-popup-icon">⚠️</div>
+      <h3 id="error-title">Terjadi Kesalahan</h3>
+      <p id="error-msg">Tidak dapat terhubung ke server.</p>
+      <button class="error-popup-close" id="error-close">Tutup</button>
+    </div>
+  </div>
+
+  <!-- FLOATING CHATBOT -->
+  <div class="chat-fab">
+    <div class="chat-window" id="chat-window">
+
+      <!-- Header -->
+      <div class="chat-header">
+        <div class="chat-header-avatar">🤖</div>
+        <div class="chat-header-info">
+          <div class="chat-header-name">GresikBot</div>
+          <div class="chat-header-status" id="bot-status">Online · Siap membantu</div>
+        </div>
+        <div class="chat-header-actions">
+          <button class="chat-icon-btn" id="btn-sessions" title="Riwayat percakapan">💬</button>
+          <button class="chat-icon-btn" id="btn-new-chat" title="Chat baru">✏️</button>
+        </div>
+      </div>
+
+      <!-- Sessions Panel -->
+      <div class="sessions-panel" id="sessions-panel">
+        <div class="sessions-header">
+          <span>Riwayat Percakapan</span>
+          <button class="btn-new-session" id="btn-new-from-panel">+ Chat Baru</button>
+        </div>
+        <div class="sessions-list" id="sessions-list"></div>
+      </div>
+
+      <!-- Chat Body -->
+      <div class="chat-body" id="chat-body">
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-input-area">
+          <textarea class="chat-input" id="chat-input" placeholder="Ketik pesan Anda..." rows="1"></textarea>
+          <button class="chat-send-btn" id="chat-send" title="Kirim">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /chat-window -->
+
+    <button class="chat-fab-btn" id="chat-fab-btn" aria-label="Buka GresikBot">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+    </button>
+  </div><!-- /chat-fab -->
+
+  <script>
+    /* ============================================================
+       TOP BAR DATE
+    ============================================================ */
+    (function () {
+      const D = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+      const M = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+      const n = new Date();
+      document.getElementById('top-date').textContent =
+        `${D[n.getDay()]}, ${n.getDate()} ${M[n.getMonth()]} ${n.getFullYear()}`;
+    })();
+
+    /* ============================================================
+       HEADER SCROLL SHADOW
+    ============================================================ */
+    window.addEventListener('scroll', function () {
+      document.getElementById('main-header').classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    /* ============================================================
+       HAMBURGER
+    ============================================================ */
+    document.getElementById('hamburger').addEventListener('click', function () {
+      document.getElementById('header-nav').classList.toggle('mobile-open');
+    });
+
+    /* ============================================================
+       SEARCH (scroll to layanan)
+    ============================================================ */
+    document.getElementById('search-btn').addEventListener('click', function () {
+      document.getElementById('layanan').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('search-input').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') document.getElementById('layanan').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    /* ============================================================
+       ERROR POPUP
+    ============================================================ */
+    function showError(title, msg) {
+      document.getElementById('error-title').textContent = title || 'Terjadi Kesalahan';
+      document.getElementById('error-msg').textContent   = msg   || 'Silakan coba lagi.';
+      document.getElementById('error-overlay').classList.add('show');
+    }
+    function closeError() {
+      document.getElementById('error-overlay').classList.remove('show');
+    }
+    document.getElementById('error-close').addEventListener('click', closeError);
+    document.getElementById('error-overlay').addEventListener('click', function (e) {
+      if (e.target === this) closeError();
+    });
+
+    /* ============================================================
+       MARKDOWN RENDERER
+    ============================================================ */
+    function renderMarkdown(raw) {
+      /* Escape HTML */
+      let s = raw
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      /* Fenced code blocks */
+      s = s.replace(/```[\w]*\n?([\s\S]*?)```/g, '<pre><code>$1</code></pre>');
+
+      /* Inline code */
+      s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+
+      /* Headings */
+      s = s.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+      s = s.replace(/^## (.+)$/gm,  '<h2>$1</h2>');
+      s = s.replace(/^# (.+)$/gm,   '<h1>$1</h1>');
+
+      /* Bold + italic */
+      s = s.replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>');
+      s = s.replace(/\*\*(.+?)\*\*/g,     '<strong>$1</strong>');
+      s = s.replace(/\*(.+?)\*/g,         '<em>$1</em>');
+
+      /* HR */
+      s = s.replace(/^---$/gm, '<hr>');
+
+      /* Unordered list items */
+      s = s.replace(/^[ \t]*[-*] (.+)$/gm, '<li>$1</li>');
+
+      /* Ordered list items */
+      s = s.replace(/^[ \t]*\d+\. (.+)$/gm, '<li>$1</li>');
+
+      /* Wrap consecutive <li> in <ul> */
+      s = s.replace(/(<li>[\s\S]*?<\/li>)(\n<li>[\s\S]*?<\/li>)*/g, function (m) {
+        return '<ul>' + m + '</ul>';
+      });
+
+      /* Links */
+      s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+
+      /* Paragraphs: wrap bare lines */
+      s = s.replace(/^(?!<[hpuolpre]|<li|<hr)(.+)$/gm, '<p>$1</p>');
+
+      return s;
+    }
+
+    /* ============================================================
+       SESSION STORAGE
+    ============================================================ */
+    const STORE_KEY  = 'gresikbot_sessions_v1';
+    const MAX_SESS   = 20;
+
+    function loadSessions() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; }
+      catch { return []; }
+    }
+    function persistSessions() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(sessions));
+    }
+    function makeSession() {
+      return { id: Date.now().toString(), title: 'Percakapan Baru', messages: [], conversation: [] };
+    }
+
+    let sessions         = loadSessions();
+    let activeSessionId  = null;
+
+    function getActive() { return sessions.find(s => s.id === activeSessionId) || null; }
+
+    function ensureSession() {
+      if (!activeSessionId || !sessions.find(s => s.id === activeSessionId)) {
+        const sess = makeSession();
+        sessions.unshift(sess);
+        if (sessions.length > MAX_SESS) sessions.length = MAX_SESS;
+        activeSessionId = sess.id;
+        persistSessions();
+      }
+      return getActive();
+    }
+
+    function updateTitle(sess) {
+      const first = sess.messages.find(m => m.role === 'user');
+      if (first) sess.title = first.content.slice(0, 42) + (first.content.length > 42 ? '…' : '');
+    }
+
+    /* ============================================================
+       CHAT UI HELPERS
+    ============================================================ */
+    const $ = id => document.getElementById(id);
+
+    const chatWindow   = $('chat-window');
+    const chatFabBtn   = $('chat-fab-btn');
+    const chatMessages = $('chat-messages');
+    const chatInput    = $('chat-input');
+    const chatSend     = $('chat-send');
+    const botStatus    = $('bot-status');
+    const sessionsPanel = $('sessions-panel');
+    const sessionsList  = $('sessions-list');
+    const chatBody      = $('chat-body');
+
+    let chatOpen     = false;
+    let sessOpen     = false;
+    let botTyping    = false;
+
+    function setStatus(txt) { botStatus.textContent = txt; }
+
+    function escHtml(s) {
+      return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    /* Add a message bubble to the UI (no persistence) */
+    function addBubble(role, content) {
+      const isUser = role === 'user';
+      const wrap   = document.createElement('div');
+      wrap.className = `chat-msg ${isUser ? 'user' : 'bot'}`;
+
+      const av = document.createElement('div');
+      av.className   = 'msg-avatar';
+      av.textContent = isUser ? '👤' : '🤖';
+
+      const bub = document.createElement('div');
+      bub.className = 'msg-bubble';
+      if (isUser) bub.textContent = content;
+      else        bub.innerHTML   = renderMarkdown(content);
+
+      wrap.appendChild(av);
+      wrap.appendChild(bub);
+      chatMessages.appendChild(wrap);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    /* Save message to active session */
+    function saveMsg(role, content) {
+      const sess = getActive();
+      if (!sess) return;
+      sess.messages.push({ role, content });
+      if (role === 'user') updateTitle(sess);
+      persistSessions();
+    }
+
+    /* Render all messages from a session */
+    function renderSession(sess) {
+      chatMessages.innerHTML = '';
+      sess.messages.forEach(m => addBubble(m.role, m.content));
+    }
+
+    /* Typing indicator */
+    function showTyping() {
+      const wrap = document.createElement('div');
+      wrap.id = 'typing-wrap'; wrap.className = 'chat-msg bot';
+      const av = document.createElement('div'); av.className = 'msg-avatar'; av.textContent = '🤖';
+      const ind = document.createElement('div'); ind.className = 'typing-indicator';
+      ind.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+      wrap.appendChild(av); wrap.appendChild(ind);
+      chatMessages.appendChild(wrap);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+    function hideTyping() { const el = $('typing-wrap'); if (el) el.remove(); }
+
+    /* Welcome message on a fresh session */
+    function showWelcome() {
+      const msg = "Halo! Selamat datang di **GresikBot** 👋\n\nSaya siap membantu Bapak/Ibu dengan informasi layanan publik Kabupaten Gresik.\n\nSilakan tanyakan tentang:\n📄 Kependudukan · 🏥 Kesehatan · 🎓 Pendidikan\n🏢 Perizinan · 💰 Pajak · 📢 Pengaduan\n\nAda yang bisa saya bantu hari ini?";
+      addBubble('bot', msg);
+      saveMsg('bot', msg);
+    }
+
+    /* Open a session (switch to chat body, render) */
+    function openSession(id) {
+      activeSessionId = id;
+      hideSessions();
+      const sess = ensureSession();
+      renderSession(sess);
+      if (sess.messages.length === 0) showWelcome();
+    }
+
+    /* ============================================================
+       SESSIONS PANEL
+    ============================================================ */
+    function showSessions() {
+      sessOpen = true;
+      sessionsPanel.classList.add('active');
+      chatBody.style.display = 'none';
+      renderSessionsList();
+    }
+    function hideSessions() {
+      sessOpen = false;
+      sessionsPanel.classList.remove('active');
+      chatBody.style.display = 'flex';
+    }
+
+    function renderSessionsList() {
+      sessionsList.innerHTML = '';
+      if (sessions.length === 0) {
+        sessionsList.innerHTML = '<div style="text-align:center;color:#6b7280;font-size:13px;padding:28px 16px">Belum ada percakapan</div>';
+        return;
+      }
+      sessions.forEach(function (sess) {
+        const preview = sess.messages.length
+          ? sess.messages[sess.messages.length - 1].content.slice(0, 45)
+          : 'Belum ada pesan';
+
+        const item = document.createElement('div');
+        item.className = 'session-item' + (sess.id === activeSessionId ? ' active-session' : '');
+        item.innerHTML =
+          `<div class="session-dot"></div>
+           <div class="session-item-info">
+             <div class="session-item-title">${escHtml(sess.title)}</div>
+             <div class="session-item-preview">${escHtml(preview)}</div>
+           </div>
+           <button class="session-delete" data-id="${sess.id}" title="Hapus">×</button>`;
+
+        item.addEventListener('click', function (e) {
+          if (e.target.dataset.id) return; /* delete btn handled below */
+          openSession(sess.id);
+        });
+        item.querySelector('.session-delete').addEventListener('click', function (e) {
+          e.stopPropagation();
+          deleteSession(this.dataset.id);
+        });
+
+        sessionsList.appendChild(item);
+      });
+    }
+
+    function deleteSession(id) {
+      sessions = sessions.filter(s => s.id !== id);
+      persistSessions();
+      if (activeSessionId === id) {
+        activeSessionId = null;
+        hideSessions();
+        openSession(null); /* creates fresh session */
+      } else {
+        renderSessionsList();
+      }
+    }
+
+    /* ============================================================
+       FAB & PANEL BUTTONS
+    ============================================================ */
+    chatFabBtn.addEventListener('click', function () {
+      chatOpen = !chatOpen;
+      chatWindow.classList.toggle('open', chatOpen);
+      chatFabBtn.classList.toggle('open', chatOpen);
+      if (chatOpen) {
+        const sess = ensureSession();
+        renderSession(sess);
+        if (sess.messages.length === 0) showWelcome();
+        setTimeout(() => chatInput.focus(), 300);
+      }
+    });
+
+    $('btn-sessions').addEventListener('click', function () {
+      if (sessOpen) hideSessions(); else showSessions();
+    });
+
+    $('btn-new-chat').addEventListener('click', function () {
+      activeSessionId = null;
+      hideSessions();
+      openSession(null);
+    });
+
+    $('btn-new-from-panel').addEventListener('click', function () {
+      activeSessionId = null;
+      hideSessions();
+      openSession(null);
+    });
+
+    /* ============================================================
+       SEND MESSAGE
+    ============================================================ */
+    async function sendMessage() {
+      const text = chatInput.value.trim();
+      if (!text || botTyping) return;
+
+      chatInput.value = '';
+      chatInput.style.height = 'auto';
+
+      const sess = ensureSession();
+      addBubble('user', text);
+      saveMsg('user', text);
+      sess.conversation.push({ role: 'user', text });
+
+      botTyping = true;
+      chatSend.disabled = true;
+      setStatus('Sedang mengetik...');
+      showTyping();
+
+      try {
+        const res = await fetch('http://localhost:3000/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ conversation: sess.conversation }),
+        });
+
+        hideTyping();
+
+        if (!res.ok) {
+          let errMsg = `Server error (${res.status})`;
+          try { const d = await res.json(); if (d.message) errMsg = d.message; } catch {}
+          throw new Error(errMsg);
+        }
+
+        const data = await res.json();
+        if (!data.result) throw new Error('Respons tidak valid dari server.');
+
+        addBubble('bot', data.result);
+        saveMsg('bot', data.result);
+        sess.conversation.push({ role: 'model', text: data.result });
+        persistSessions();
+
+      } catch (err) {
+        hideTyping();
+        showError('Gagal Menghubungi Server', err.message || 'Pastikan server sedang berjalan lalu coba lagi.');
+      } finally {
+        botTyping = false;
+        chatSend.disabled = false;
+        setStatus('Online · Siap membantu');
+      }
+    }
+
+    chatSend.addEventListener('click', sendMessage);
+    chatInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+    });
+    chatInput.addEventListener('input', function () {
+      this.style.height = 'auto';
+      this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+    });
+  </script>
+</body>
+</html>
